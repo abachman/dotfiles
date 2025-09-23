@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# requires gum:
+#   brew install gum
+
+blue=$(tput setaf 4)
+none=$(tput sgr0)
+
+branches=$(git for-each-ref --count=30 --sort=-committerdate --format='%(refname:short)' refs/heads/)
+branch=$(echo "$branches" | gum filter)
+selected=$(echo "$branch" | sed "s/.* //" | sed "s#remotes/[^/]*/##")
+
+echo -e "switching to branch: ${blud}${selected}${none}"
+
+git switch $selected
+

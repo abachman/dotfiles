@@ -1,7 +1,7 @@
 # .zsh_plugins.txt
 #
 # https://getantidote.github.io/install
-# 
+#
 # after updating, re-source .zshrc or open a new shell
 #
 
@@ -9,7 +9,10 @@
 #   with prompt plugins, remember to add this to your .zshrc:
 #   `autoload -Uz promptinit && promptinit && prompt pure`
 # sindresorhus/pure     kind:fpath
+
+zsh-users/zsh-completions
+zsh-users/zsh-autosuggestions
+
 romkatv/powerlevel10k kind:fpath
-
-zsh-users/zsh-completions kind:fpath path:src
-
+zsh-users/zsh-syntax-highlighting
+softmoth/zsh-vim-mode

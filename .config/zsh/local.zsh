@@ -1,4 +1,5 @@
 
+# brew install zoxide
 eval "$(zoxide init zsh)"
 
 # export BUN_INSTALL="$HOME/.bun"
@@ -21,7 +22,7 @@ export PATH=$HOME/projects/dotfiles/bin:$PATH
 # postgres libs
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
-# # python
+# python
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"

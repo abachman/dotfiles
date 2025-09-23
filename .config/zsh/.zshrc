@@ -21,15 +21,12 @@ antidote load
 
 autoload -Uz promptinit && promptinit && prompt powerlevel10k
 
-# additional zsh completions
-fpath+=${ZDOTDIR}/zfunc
-autoload -Uz compinit && compinit
-
 # To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
 [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
 
-# iterm2 config: brew install iterm2
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+# additional zsh completions
+# fpath+=${ZDOTDIR}/zfunc
+# autoload -Uz compinit && compinit
 
 # fzf: brew install fzf
 eval "$(fzf --zsh)"
@@ -64,9 +61,6 @@ export HOMEBREW_NO_ENV_HINTS=1
 
 # Added by OrbStack: command-line tools and integration
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :
-
-# brew install zsh-syntax-highlighting
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 ## uncomment to enable zsh profiling (see top of file)
 # zprof
