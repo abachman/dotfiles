@@ -1,0 +1,203 @@
+{
+  "security.workspace.trust.untrustedFiles": "open",
+  "editor.fontSize": 14,
+  "workbench.editor.splitOnDragAndDrop": false,
+  "debug.console.fontSize": 14,
+  "editor.tabSize": 2,
+  "telemetry.telemetryLevel": "off",
+  "vim.easymotion": false,
+  "vim.sneak": false,
+  "vim.incsearch": true,
+  "vim.useSystemClipboard": true,
+  "vim.useCtrlKeys": true,
+  "vim.vimrc.enable": false,
+  "vim.hlsearch": true,
+  "vim.leader": ",",
+  "vim.handleKeys": {
+    "<C-a>": false,
+    "<C-f>": false
+  },
+  "python.linting.pylintArgs": [
+    "--disable=missing-docstring,invalid-name,bad-whitespace,duplicate-code,import-error,consider-using-enumerate,no-name-in-module,no-member,too-many-arguments,no-else-return,simplifiable-if-statement,global-statement,anomalous-backslash-in-string,too-many-locals,too-many-statements,no-self-use,protected-access,len-as-condition,too-many-instance-attributes,too-few-public-methods,eval-used,redefined-outer-name,broad-except"
+  ],
+  "files.trimTrailingWhitespace": true,
+  "workbench.iconTheme": "vscode-icons",
+  "vsicons.dontShowNewVersionMessage": true,
+
+  // intellisense is a trash fire
+  "javascript.suggest.enabled": true,
+  "editor.acceptSuggestionOnCommitCharacter": false,
+  "editor.acceptSuggestionOnEnter": "off",
+  "editor.tabCompletion": "on",
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": true,
+    "strings": true
+  },
+  "editor.wordBasedSuggestionsMode": "allDocuments",
+
+  "extensions.ignoreRecommendations": true,
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": ["<space>"],
+      "after": [],
+      "commands": [
+        {
+          "command": ":nohl"
+        }
+      ]
+    }
+  ],
+  "vim.normalModeKeyBindings": [
+    {
+      "before": ["tab"],
+      "commands": ["editor.action.indentLines"]
+    },
+    {
+      "before": ["shift+tab"],
+      "commands": ["editor.action.outdentLines"]
+    }
+  ],
+  "vim.insertModeKeyBindings": [
+    {
+      "before": ["j", "j"],
+      "after": ["<Esc>"]
+    },
+    {
+      "before": ["h", "h"],
+      "after": ["=", ">"]
+    },
+    {
+      "before": ["<C-s>"],
+      "after": ["<C-s>", "<Esc>"]
+    }
+  ],
+  "vim.visualModeKeyBindings": [
+    {
+      "before": ["tab"],
+      "commands": ["editor.action.indentLines"]
+    },
+    {
+      "before": ["shift+tab"],
+      "commands": ["editor.action.outdentLines"]
+    }
+  ],
+  "screencastMode.onlyKeyboardShortcuts": true,
+  "screencastMode.verticalOffset": 10,
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+  "files.associations": {
+    "*.html.erb": "erb",
+    "*.mustache": "html",
+    "*.erb": "erb"
+  },
+  "[json]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.rulers": []
+  },
+  "explorer.confirmDragAndDrop": false,
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "workbench.startupEditor": "newUntitledFile",
+  "python.linting.enabled": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "workbench.editor.enablePreview": false,
+  "editor.minimap.enabled": false,
+  "workbench.enableExperiments": false,
+  "[mustache]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "explorer.confirmDelete": false,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "files.exclude": {
+    "**/yarn.lock": true
+  },
+  "git.suggestSmartCommit": false,
+  "workbench.colorTheme": "Base16 Dark Twilight",
+  "terminal.integrated.profiles.osx": {
+    "zsh": {
+      "path": "/bin/zsh",
+      "args": ["-l", "-i"]
+    }
+  },
+  "[erb]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.formatOnSave": false,
+  "editor.formatOnSaveMode": "file",
+  "files.saveConflictResolution": "overwriteFileOnDisk",
+  "git.confirmSync": false,
+  "diffEditor.ignoreTrimWhitespace": true,
+  "go.toolsManagement.autoUpdate": true,
+  "editor.rulers": [],
+  "githubPullRequests.pullBranch": "never",
+  "editor.quickSuggestionsDelay": 50,
+  "terminal.external.osxExec": "ghostty.app",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.fontFamily": "FiraCode Nerd Font Mono",
+  "editor.fontFamily": "Monaspace Argon Var, Menlo, Monaco, 'Courier New', monospace",
+  "rubyLsp.enabledFeatures": {
+    "codeActions": true,
+    "diagnostics": true,
+    "documentHighlights": true,
+    "documentLink": true,
+    "documentSymbols": true,
+    "foldingRanges": true,
+    "formatting": true,
+    "hover": true,
+    "onTypeFormatting": true,
+    "selectionRanges": true,
+    "semanticHighlighting": true,
+    "completion": true,
+    "codeLens": true,
+    "definition": true,
+    "workspaceSymbol": true,
+    "signatureHelp": true
+  },
+  "settingsSync.ignoredExtensions": ["redhat.java"],
+  "editor.codeActionsOnSave": {},
+  "[ruby]": {
+    "editor.defaultFormatter": "testdouble.vscode-standard-ruby"
+  },
+  "editor.inlineSuggest.suppressSuggestions": true,
+  "cody.autocomplete.advanced.provider": "default",
+  "openctx.providers": {},
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "C_Cpp.clang_format_fallbackStyle": "LLVM",
+  "update.showReleaseNotes": false,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+  "git.blame.editorDecoration.enabled": true,
+  "diffEditor.renderSideBySide": false
+}
