@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+
+# Exit immediately if a command exits with a non-zero status
+set -e
+
+# --- Dependency Checks ---
+for cmd in git gh gum awk grep; do
+    if ! command -v "$cmd" &> /dev/null; then
+        echo "Error: '$cmd' is not installed or not in your PATH."
+        if [ "$cmd" = "gh" ]; then echo "Install GitHub CLI: https://cli.github.com/"; fi
+        if [ "$cmd" = "gum" ]; then echo "Install Gum: https://github.com/charmbracelet/gum"; fi
+        exit 1
+    fi
+done
+
+# Ensure we are inside a git repository
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    gum style --foreground 196 "Error: You must run this script from inside a git repository."
+    exit 1
+fi
+
+# --- Fetch latest ---
+gum spin --spinner dot --title "Fetching latest changes from remote..." -- git fetch --prune >/dev/null 2>&1
+
+# --- Determine default branch ---
+# Attempt to find the default branch from origin HEAD
+DEFAULT_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/remotes/origin/@@' || true)
+
+# Fallbacks if remote HEAD is not set
+if [ -z "$DEFAULT_BRANCH" ]; then
+    if git show-ref --verify --quiet refs/heads/main; then
+        DEFAULT_BRANCH="main"
+    elif git show-ref --verify --quiet refs/heads/master; then
+        DEFAULT_BRANCH="master"
+    else
+        gum style --foreground 196 "Could not determine default branch (main/master)."
+        exit 1
+    fi
+fi
+
+CURRENT_BRANCH=$(git branch --show-current)
+
+# --- Analyze Branches ---
+declare -a DEFINITELY_MERGED=()
+declare -a AMBIGUOUS_BRANCHES=()
+
+# Get all local branches except the default branch
+LOCAL_BRANCHES=$(git branch --format '%(refname:short)' | grep -v "^$DEFAULT_BRANCH$") || true
+
+if [ -z "$LOCAL_BRANCHES" ]; then
+    gum style --foreground 212 "No local branches found besides $DEFAULT_BRANCH. Clean as a whistle! ✨"
+    exit 0
+fi
+
+clear
+gum style --foreground 212 --bold "Analyzing branch statuses..."
+
+for branch in $LOCAL_BRANCHES; do
+    echo "Checking: $branch"
+
+    # 1. Check if merged locally into the default branch
+    if git branch --merged "$DEFAULT_BRANCH" | grep -q "^[ *]*$branch$"; then
+        DEFINITELY_MERGED+=("$branch")
+        continue
+    fi
+
+    # 2. Check GitHub PR Status
+    # Extract the PR state for the given head branch (will be null/empty if no PR exists)
+    PR_STATE=$(gh pr list --head "$branch" --state all --json state --limit 1 -q '.[0].state' 2>/dev/null || echo "")
+
+    if [ "$PR_STATE" = "MERGED" ]; then
+        DEFINITELY_MERGED+=("$branch")
+        continue
+    elif [ "$PR_STATE" = "CLOSED" ]; then
+        AMBIGUOUS_BRANCHES+=("$branch (PR Closed)")
+        continue
+    fi
+
+    # 3. Check upstream tracking status (is it "gone" on remote?)
+    if git branch -vv | grep "^[ *]*$branch\s" | grep -q "\[.*: gone\]"; then
+        AMBIGUOUS_BRANCHES+=("$branch (Upstream Gone)")
+        continue
+    fi
+
+    # 4. If none of the above, it's either pure local, or has an open PR
+    if [ "$PR_STATE" = "OPEN" ]; then
+        AMBIGUOUS_BRANCHES+=("$branch (PR Open)")
+    else
+        AMBIGUOUS_BRANCHES+=("$branch (Local/Unmerged)")
+    fi
+done
+
+# --- Prepare UI ---
+ALL_BRANCHES=("${DEFINITELY_MERGED[@]}" "${AMBIGUOUS_BRANCHES[@]}")
+
+if [ ${#ALL_BRANCHES[@]} -eq 0 ]; then
+    gum style --foreground 212 "No extra branches to clean up!"
+    exit 0
+fi
+
+# Create a comma-separated list of safely-merged branches to pre-select
+SELECTED=$(IFS=, ; echo "${DEFINITELY_MERGED[*]}")
+
+clear
+gum style --border normal --margin "1" --padding "1 2" --border-foreground 212 "🧹 Git Branch Cleanup"
+echo "Space to toggle, Enter to confirm."
+echo "Branches safely merged to $DEFAULT_BRANCH or merged via GitHub are pre-selected."
+echo ""
+
+# Render the interactive list
+if [ -n "$SELECTED" ]; then
+    CHOICES=$(printf "%s\n" "${ALL_BRANCHES[@]}" | gum choose --no-limit --selected "$SELECTED")
+else
+    CHOICES=$(printf "%s\n" "${ALL_BRANCHES[@]}" | gum choose --no-limit)
+fi
+
+# If user cancels or selects nothing
+if [ -z "$CHOICES" ]; then
+    gum style --foreground 220 "No branches selected. Exiting."
+    exit 0
+fi
+
+# --- Deletion Logic ---
+echo ""
+gum style --foreground 212 "Executing cleanup..."
+
+# Process selections
+while IFS= read -r choice; do
+    if [ -z "$choice" ]; then continue; fi
+
+    # Extract just the branch name (everything before the first space to remove our "(PR Closed)" tags)
+    BRANCH_TO_DELETE=$(echo "$choice" | awk '{print $1}')
+
+    # Protect the current branch by checking out the default branch first
+    if [ "$BRANCH_TO_DELETE" = "$CURRENT_BRANCH" ]; then
+        gum style --foreground 220 "Switching off $CURRENT_BRANCH to $DEFAULT_BRANCH..."
+        git checkout "$DEFAULT_BRANCH" >/dev/null 2>&1
+        CURRENT_BRANCH="$DEFAULT_BRANCH"
+    fi
+
+    # Delete the branch (Using -D to force delete, because if it was merged via GH PR, local git might balk at -d)
+    if git branch -D "$BRANCH_TO_DELETE" >/dev/null 2>&1; then
+        gum style --foreground 76 "✓ Deleted $BRANCH_TO_DELETE"
+    else
+        gum style --foreground 196 "✗ Failed to delete $BRANCH_TO_DELETE"
+    fi
+done <<< "$CHOICES"
+
+echo ""
+gum style --foreground 212 "Cleanup complete! ✨"

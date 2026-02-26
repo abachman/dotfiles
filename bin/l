@@ -1,0 +1,60 @@
+#!/usr/bin/env python
+
+import subprocess
+import sys
+import argparse
+
+
+def argument_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        add_help=True,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description="Generate Linear ticket references",
+    )
+
+    parser.add_argument(
+        "-b",
+        "--browse",
+        dest="browse",
+        action="store_true",
+        help="Open Linear.app to the appropriate ticket",
+    )
+
+    return parser
+
+
+def write_to_clipboard(output):
+    process = subprocess.Popen(
+        "pbcopy", env={"LANG": "en_US.UTF-8"}, stdin=subprocess.PIPE
+    )
+    process.communicate(output.encode("utf-8"))
+
+
+def main():
+    parser = argument_parser()
+    if len(sys.argv) < 2:
+        parser.print_help()
+        sys.exit(1)
+
+    # Parse known args to separate our options from the command
+    options, rest = parser.parse_known_args()
+    ticket_id = rest[0]
+
+    if ticket_id.lower().startswith("eng"):
+        ticket_id = ticket_id.split("-")[1]
+
+    # Example URL: https://linear.app/augmented/issue/ENG-22/ferpa-checklist
+    # Example ticket_id: 22
+    url = f"https://linear.app/augmented/issue/{ticket_id}"
+    markdown_url = f"[ENG-{ticket_id}]({url})"
+
+    print(markdown_url)
+    write_to_clipboard(markdown_url)
+
+    if options.browse:
+        print(f"opening {url} ...")
+        subprocess.run(["open", url])
+
+
+if __name__ == "__main__":
+    main()

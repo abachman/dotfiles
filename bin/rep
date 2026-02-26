@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# repeat a command multiple times over a range of inputs with
+# the last given input being the command template with {} as placeholder
+
+if [ $# -lt 2 ]; then
+  echo "Usage: rep <input1> <input2> ... <command with {} as placeholder>"
+  exit 1
+fi
+
+args=("$@")
+num_args=$#
+command_template=${args[$((num_args - 1))]}
+for (( i=0; i<$((num_args - 1)); i++ )); do
+  input=${args[$i]}
+  command=${command_template//\{\}/$input}
+  printf '\033[2m> %s\033[0m\n' "$command"
+  eval $command
+done

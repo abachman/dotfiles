@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+if [ -n "$1" ]; then
+  original="$1"
+  echo "Fiddling with given file: $original"
+else
+  original="`ls -t1 $HOME/Desktop/*.png | head -n1`"
+  echo "Fiddling with discovered file: $original"
+fi
+
+# cp $original{,.bak}
+
+convert "$original" -resize 50% "$original"
+optipng "$original"
