@@ -8,4 +8,5 @@
 .config/zsh/local.zsh
 .config/zsh/.zsh_plugins.zsh
 .config/zsh/recurly.zsh
+.config/github-copilot
 *.log
