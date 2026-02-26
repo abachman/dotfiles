@@ -10,9 +10,16 @@
 #   `autoload -Uz promptinit && promptinit && prompt pure`
 # sindresorhus/pure     kind:fpath
 
+mattmc3/zephyr path:plugins/color
+mattmc3/zephyr path:plugins/completion
+mattmc3/zephyr path:plugins/compstyle
+mattmc3/zephyr path:plugins/homebrew
+mattmc3/zephyr path:plugins/macos
+
 zsh-users/zsh-completions
 zsh-users/zsh-autosuggestions
 
 romkatv/powerlevel10k kind:fpath
-zsh-users/zsh-syntax-highlighting
 softmoth/zsh-vim-mode
+
+zsh-users/zsh-syntax-highlighting

@@ -1,7 +1,6 @@
 ## uncomment to enable zsh profiling (see bottom of file)
 # zmodload zsh/zprof
 
-export PATH=$HOME/bin:/usr/local/bin:$PATH
 export ZDOTDIR=$HOME/.config/zsh
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -28,12 +27,6 @@ autoload -Uz promptinit && promptinit && prompt powerlevel10k
 # fpath+=${ZDOTDIR}/zfunc
 # autoload -Uz compinit && compinit
 
-# fzf: brew install fzf
-eval "$(fzf --zsh)"
-
-# ruby env, rbenv: brew install rbenv ruby-build
-eval "$(rbenv init - zsh)"
-
 config_files=(
   "$HOME/.config/zsh/alias.zsh"
   "$HOME/.config/zsh/local.zsh"
@@ -58,9 +51,6 @@ export PAGER="/bin/cat"
 # homebrew config
 export HOMEBREW_NO_ANALYTICS=1
 export HOMEBREW_NO_ENV_HINTS=1
-
-# Added by OrbStack: command-line tools and integration
-source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 
 ## uncomment to enable zsh profiling (see top of file)
 # zprof

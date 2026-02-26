@@ -1,0 +1,12 @@
+[env]
+CLOUDSDK_PYTHON_SITEPACKAGES = "1"
+
+[tools]
+node = "24.12.0"
+pipx = "latest"
+python = "latest"
+ruby = "3.4.8"
+usage = "latest"
+age = "latest"
+go = "latest"
+bun = "latest"

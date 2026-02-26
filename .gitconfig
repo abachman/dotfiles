@@ -19,8 +19,10 @@
   puff = push --force-with-lease
   cano = commit --amend --no-edit
 [user]
-  name = Adam Bachman
-  email = adam.bachman@gmail.com
+	name = Adam Bachman
+	email = 13002+abachman@users.noreply.github.com
+[includeIf "gitdir:~/workspace/augmented/"]
+  path = ~/workspace/augmented/.gitconfig
 [push]
   default = current
 [pull]

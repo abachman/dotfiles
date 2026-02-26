@@ -9,8 +9,7 @@ call plug#begin()
   Plug 'neovim/nvim-lspconfig'
   Plug 'abachman/neoformat', { 'branch': 'add-biome-format' }
 
-  " Plug 'github/copilot.vim'
-  Plug 'sourcegraph/sg.nvim', { 'do': 'nvim -l build/init.lua' }
+  Plug 'github/copilot.vim'
 
   Plug 'preservim/nerdtree'
 
@@ -200,11 +199,7 @@ let g:neoformat_enabled_ruby = ['standard']
 
 " lsp configuration
 " https://github.com/neovim/nvim-lspconfig#Suggested-configuration
-lua require('init-lsp')
-
-" sourcegraph cody setup
-" https://sourcegraph.com/docs/cody/clients/install-neovim
-lua require('sg').setup()
+" lua require('init-lsp')
 
 " pencil
 augroup pencil
@@ -259,7 +254,8 @@ EOF
 
 if exists("g:neovide")
   " Put anything you want to happen only in Neovide here
-  let g:neovide_cursor_animation_length = 0.01
+  let g:neovide_cursor_animation_length = 0.06
+  let g:neovide_cursor_trail_size = 0.2
 endif
 
 if has("mac")
@@ -327,5 +323,4 @@ if has("mac")
 endif
 
 " At the bottom of your init.vim, keep all configs on one line
-lua require'nvim-treesitter.configs'.setup{highlight={enable=true}}
-
+" lua require'nvim-treesitter.configs'.setup{highlight={enable=true}}

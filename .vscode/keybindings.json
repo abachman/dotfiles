@@ -81,12 +81,6 @@
     "when": "editorTextFocus && vim.active && !inDebugRepl && vim.mode == 'Normal' && !suggestWidgetMultipleSuggestions && !suggestWidgetVisible"
   },
   {
-    "command": "extension.runLineOnRspec",
-    "title": "Run Spec Line",
-    "key": "cmd+shift+l",
-    "when": "editorLangId == 'ruby'"
-  },
-  {
     "key": "shift+cmd+i",
     "command": "editor.action.formatDocument",
     "when": "editorHasDocumentFormattingProvider && editorTextFocus && !editorReadonly && !inCompositeEditor"
@@ -99,33 +93,5 @@
   {
     "key": "ctrl+shift+i",
     "command": "editor.action.inspectTMScopes"
-  },
-  {
-    "key": "cmd+i",
-    "command": "-emojisense.quickEmoji",
-    "when": "editorTextFocus"
-  },
-  {
-    "key": "cmd+i",
-    "command": "-emojisense.quickEmojiTerminal",
-    "when": "terminalFocus"
-  },
-  {
-    "key": "shift+cmd+i",
-    "command": "emojisense.quickEmoji"
-  },
-  {
-    "key": "shift+cmd+i",
-    "command": "emojisense.quickEmojiTerminal"
-  },
-  {
-    "key": "shift+cmd+i",
-    "command": "-emojisense.quickEmojitextTerminal",
-    "when": "terminalFocus"
-  },
-  {
-    "key": "shift+cmd+i",
-    "command": "-emojisense.quickEmojitext",
-    "when": "editorTextFocus"
   }
 ]
